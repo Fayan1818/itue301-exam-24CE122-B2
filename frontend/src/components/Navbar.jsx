@@ -6,14 +6,11 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
   Stethoscope,
-  Sun,
   User,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 
 function MediSlotLogo() {
   return (
@@ -51,7 +48,6 @@ function MediSlotLogo() {
 
 export default function Navbar() {
   const { user, token, role, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -106,16 +102,6 @@ export default function Navbar() {
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            onClick={toggleTheme}
-          >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
-
           <div className="nav-actions">
             {token && (
               <>
@@ -191,27 +177,17 @@ export default function Navbar() {
           </Link>
         )}
 
-        <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.35rem', flexWrap: 'wrap' }}>
+        {token && (
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            onClick={toggleTheme}
+            style={{ marginTop: '0.35rem', alignSelf: 'flex-start' }}
+            onClick={handleLogout}
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-            {theme === 'dark' ? 'Light Theme' : 'Dark Theme'}
+            <LogOut size={15} />
+            Logout ({user?.name})
           </button>
-
-          {token && (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleLogout}
-            >
-              <LogOut size={15} />
-              Logout ({user?.name})
-            </button>
-          )}
-        </div>
+        )}
       </div>
     </header>
   );

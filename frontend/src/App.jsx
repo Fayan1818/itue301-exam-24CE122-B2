@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoadingSpinner from './components/LoadingSpinner';
@@ -15,9 +14,8 @@ const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
         <Navbar />
         <Routes>
           <Route path="/" element={<LoginPage />} />
@@ -58,8 +56,7 @@ export default function App() {
           />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </ThemeProvider>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
